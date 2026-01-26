@@ -39,7 +39,7 @@
 
         <nav class="navbar navbar-expand-lg bg-body-tertiary nav-sec">
         <div class="container-fluid">
-            <a class="navbar-brand" href="index.html"><img src="images/Logo (5).png"></a>
+            <a class="navbar-brand" href="{{ url('/') }}"><img src="images/Logo (5).png"></a>
             <!--form-media-->
             <div class="d-flex form-media">
                 <a class="btn btn-outline-success" href="{{ route('register') }}">Sign Up</a>
@@ -54,19 +54,19 @@
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
                 <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                <a class="nav-link active" aria-current="page" href="{{ url('/') }}">Home</a>
                 </li>
                 <li class="nav-item">
-                <a class="nav-link link " href="courses.html" >Courses</a>
+                <a class="nav-link link " href="#courses" >Courses</a>
                 </li>
                 <li class="nav-item">
-                <a class="nav-link link" href="about.html">About Us</a>
+                <a class="nav-link link" href="#about">About Us</a>
                 </li>
                 <li class="nav-item">
-                <a class="nav-link link" href="pricing.html">Pricing</a>
+                <a class="nav-link link" href="#pricing">Pricing</a>
                 </li>
                 <li class="nav-item">
-                <a class="nav-link link" href="contact.html">Contact</a>
+                <a class="nav-link link" href="#contact">Contact</a>
                 </li>
 
             </ul>
@@ -239,14 +239,14 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 col-md-8">
-                    <div class="content-up hide-sec5">
+                    <div class="content-up hide-sec5" id="courses">
                         <h1>Our Courses</h1>
                         <p>Lorem ipsum dolor sit amet consectetur. Tempus tincidunt etiam eget elit id imperdiet et. Cras eu sit dignissim lorem nibh et. Ac cum eget habitasse in velit fringilla feugiat senectus in.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4">
                     <div class="content-left hide-sec5">
-                        <button><a href="courses.html">View All</a></button>
+                        <button><a href="#courses">View All</a></button>
                     </div>
                 </div>
                 <div class="col-lg-6 col-md-12">
@@ -264,7 +264,7 @@
 
                                     <h5 class="card-title">Web Design Fundamentals</h5>
                                     <p class="card-text">Learn the fundamentals of web design, including HTML, CSS, and responsive design principles. Develop the skills to create visually appealing and user-friendly websites.</p>
-                                    <button class="btn"><a href="courses.html #web">Get it Now</a></button>
+                                    <button class="btn"><a href="#courses #web">Get it Now</a></button>
                                 </div>
                         </div>
 
@@ -284,7 +284,7 @@
 
                                     <h5 class="card-title">UI/UX Design</h5>
                                     <p class="card-text">Master the art of creating intuitive user interfaces (UI) and enhancing user experiences (UX). Learn design principles, wireframing, prototyping, and usability testing techniques.</p>
-                                    <button class="btn"><a href="courses.html #UI/UX">Get it Now</a></button>
+                                    <button class="btn"><a href="#courses #UI/UX">Get it Now</a></button>
                                 </div>
                         </div>
 
@@ -304,7 +304,7 @@
 
                                     <h5 class="card-title">Mobile App Development</h5>
                                     <p class="card-text">Dive into the world of mobile app development. Learn to build native iOS and Android applications using industry-leading frameworks like Swift and Kotlin.</p>
-                                    <button class="btn"><a href="courses.html #mobile">Get it Now</a></button>
+                                    <button class="btn"><a href="#courses #mobile">Get it Now</a></button>
                                 </div>
                         </div>
 
@@ -324,7 +324,7 @@
 
                                     <h5 class="card-title">Graphic Design for Beginners</h5>
                                     <p class="card-text">Discover the fundamentals of graphic design, including typography, color theory, layout design, and image manipulation techniques. Create visually stunning designs for print and digital media.</p>
-                                    <button class="btn"><a href="courses.html #graphic">Get it Now</a></button>
+                                    <button class="btn"><a href="#courses #graphic">Get it Now</a></button>
                                 </div>
                         </div>
 
@@ -344,7 +344,7 @@
 
                                     <h5 class="card-title">Front-End Web Development</h5>
                                     <p class="card-text">Become proficient in front-end web development. Learn HTML, CSS, JavaScript, and popular frameworks like Bootstrap and React. Build interactive and responsive websites.</p>
-                                    <button class="btn"><a href="courses.html #front">Get it Now</a></button>
+                                    <button class="btn"><a href="#courses #front">Get it Now</a></button>
                                 </div>
                         </div>
 
@@ -364,7 +364,7 @@
 
                                     <h5 class="card-title">Advanced JavaScript</h5>
                                     <p class="card-text">Take your JavaScript skills to the next level. Explore advanced concepts like closures, prototypes, asynchronous programming, and ES6 features. Build complex applications with confidence.</p>
-                                    <button class="btn"><a href="courses.html">Get it Now</a></button>
+                                    <button class="btn"><a href="#courses">Get it Now</a></button>
                                 </div>
                         </div>
 
@@ -486,7 +486,7 @@
     <section class="sec-7" id="Pricing">
         <div class="container">
             <div class="row">
-                <div class="col-lg-8 col-md-8">
+                <div class="col-lg-8 col-md-8" id="pricing">
                     <div class="content-up content-right hide-sec7">
                         <h1>Our Pricing</h1>
                         <p>Lorem ipsum dolor sit amet consectetur. Tempus tincidunt etiam eget elit id imperdiet et. Cras eu sit dignissim lorem nibh et. Ac cum eget habitasse in velit fringilla feugiat senectus in.</p>
@@ -705,7 +705,7 @@
                     <div class="content-r sec8-left1">
                         <h1>Frequently Asked Questions</h1>
                        <p>Still you have any questions? Contact our Team via support@skillbridge.com</p>
-                       <button ><a href="pricing.html #FAQ">See All FAQ’s</a></button>
+                       <button ><a href="#pricing #FAQ">See All FAQ’s</a></button>
                     </div>
 
                 </div>
@@ -874,7 +874,7 @@
     <footer>
         <div class="foot-up">
            <div class="foot-left">
-                <a href="index.html"><img src="images/Logo (5).png"></a>
+                <a href="{{ url('/') }}"><img src="images/Logo (5).png"></a>
                 <div>
                     <i class="fa fa-envelope" aria-hidden="true"></i>
                     <p><a href="hello@skillbridge.com">hello@skillbridge.com</a> </p>
@@ -902,18 +902,18 @@
                     </div>
                     <div class="div-2">
 
-                        <h2>About Us</h2>
+                        <h2 id="about">About Us</h2>
                         <ul>
                             <li>Company</li>
-                            <li><a href="about.html #achievements">Achievements</a></li>
-                            <li><a href="about.html #goals">Our Goals</a></li>
+                            <li><a href="#about #achievements">Achievements</a></li>
+                            <li><a href="#about #goals">Our Goals</a></li>
                         </ul>
 
                     </div>
 
             </div>
 
-              <div class="div-3">
+              <div class="div-3" id="contact">
                     <h2>Social Profiles</h2>
                     <div class="icon">
                         <a href="http://www.facebook.com/FreeCourses" target="_blank">

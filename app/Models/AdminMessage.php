@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\User;
+use App\Models\Contact;
 use Illuminate\Database\Eloquent\Model;
 
 class AdminMessage extends Model
@@ -15,6 +16,13 @@ class AdminMessage extends Model
         'message',
         'is_read',
     ];
+
+
+
+    public function contact()
+{
+    return $this->belongsTo(Contact::class, 'contact_id');
+}
 
 
     public function user() {

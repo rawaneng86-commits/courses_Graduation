@@ -24,17 +24,38 @@ class AdminController extends Controller
         $contactCount= Contact::count();
         $planRequestCount= PlanRequest::count();
         $adminMessageCount= AdminMessage::count();
+
+        $pendingPlanRequestsCount = PlanRequest::where('status', 'pending')->count();
+
     $latestPlanRequests = PlanRequest::with('user')->latest()->take(5)->get();
     $adminMessagesCount = AdminMessage::count(); // عدد الرسائل
     $latestAdminMessages = AdminMessage::with('user')->latest()->take(5)->get(); // آخر 5 رسائل
 
+
+      // Pending Contacts (لم يتم الرد عليها من الأدمن)
+    $pendingContactMessagesCount = Contact::whereNotIn(
+        'id',
+        AdminMessage::whereNotNull('contact_id')->pluck('contact_id')
+    )->count();
+
+
+
+
+    // آخر 5 رسائل لم يتم الرد عليها
+$latestPendingContacts = Contact::whereNotIn(
+    'id',
+    AdminMessage::whereNotNull('contact_id')->pluck('contact_id')
+)->latest()->take(5)->get();
 
         // باقي الجداول نفس الفكرة
 
         return view('admin.dashboard', compact(
             'usersCount', 'coursesCount', 'contactCount','adminMessageCount','planRequestCount',   'adminMessagesCount',
         'latestPlanRequests',
-        'latestAdminMessages'
+        'latestAdminMessages',
+        'pendingPlanRequestsCount',
+         'pendingContactMessagesCount',
+         'latestPendingContacts'
         ));
     }
 
@@ -150,7 +171,7 @@ public function manageContacts(Request $request)
         });
     }
 
-    $contacts = $query->orderBy('id', 'desc')->paginate(10);
+$contacts = $query->orderBy('id','desc')->with('adminMessage')->paginate(10);
 
     return view('admin.contacts.index', compact('contacts'));
 }
@@ -313,11 +334,26 @@ public function adminMessages(Request $request)
 }
 
 // Create
-public function createAdminMessage()
+// public function createAdminMessage()
+// {
+//     $users = User::all();
+//     return view('admin.messages.create', compact('users'));
+// }
+
+
+public function createAdminMessage(Request $request)
 {
     $users = User::all();
-    return view('admin.messages.create', compact('users'));
+    $selectedUser = null;
+
+    // إذا جاء user_id في الـ query string
+    if ($request->has('user_id')) {
+        $selectedUser = User::find($request->user_id);
+    }
+
+    return view('admin.messages.create', compact('users', 'selectedUser'));
 }
+
 
 // Store
 public function storeAdminMessage(Request $request)
@@ -330,6 +366,7 @@ public function storeAdminMessage(Request $request)
     AdminMessage::create([
         'admin_id'=>auth()->id(),
         'user_id'=>$request->user_id,
+        'contact_id' => $request->contact_id, 
         'message'=>$request->message,
         'is_read'=>false,
     ]);

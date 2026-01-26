@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\AdminMessage;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Contact extends Model
 {
@@ -17,4 +18,11 @@ class Contact extends Model
         'subject',
         'message',
     ];
+
+
+    public function adminMessage()
+{
+    return $this->hasOne(AdminMessage::class, 'contact_id');
+}
+
 }

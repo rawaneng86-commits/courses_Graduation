@@ -9,14 +9,24 @@
 
             <div>
                 <label class="block mb-1">User</label>
-                <select name="user_id" class="w-full px-4 py-2 rounded-lg bg-gray-700 text-white" required>
+                {{-- <select name="user_id" class="w-full px-4 py-2 rounded-lg bg-gray-700 text-white" required>
                     <option value="">Select User</option>
                     @foreach($users as $user)
                         <option value="{{ $user->id }}" {{ old('user_id')==$user->id?'selected':'' }}>
                             {{ $user->name }} ({{ $user->email }})
                         </option>
                     @endforeach
-                </select>
+                </select> --}}
+
+                <select name="user_id" class="px-4 py-2 rounded-lg bg-gray-700 text-white">
+    @foreach($users as $user)
+        <option value="{{ $user->id }}"
+            @if(isset($selectedUser) && $selectedUser->id == $user->id) selected @endif>
+            {{ $user->name }}
+        </option>
+    @endforeach
+</select>
+
             </div>
 
             <div>

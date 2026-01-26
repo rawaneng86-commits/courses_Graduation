@@ -5,6 +5,43 @@
         </h2>
     </x-slot>
 
+    @if($pendingPlanRequestsCount > 0)
+    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 mb-6">
+        <div class="flex items-center justify-between bg-yellow-500 text-black px-6 py-4 rounded-lg shadow-lg">
+            <div class="flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+                     viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+
+                <span class="font-semibold">
+                    You have {{ $pendingPlanRequestsCount }} pending plan request(s) waiting for review.
+                </span>
+            </div>
+
+            <a href="{{ route('admin.plan_requests') }}"
+               class="bg-black text-yellow-400 px-4 py-2 rounded-md text-sm font-semibold hover:bg-gray-900 transition">
+                Review Now
+            </a>
+        </div>
+    </div>
+@endif
+
+
+
+@if($pendingContactMessagesCount > 0)
+<div class="mb-6 bg-red-100 border-l-4 border-red-500 text-red-800 p-4 rounded">
+    📩 There are {{ $pendingContactMessagesCount }} contact messages waiting for admin reply.
+    <a href="{{ route('admin.contacts') }}" class="underline font-bold ml-2">Reply now</a>
+</div>
+@endif
+
+
+
+
+
+
     <div class="py-10">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div class="bg-gray-800 text-yellow-400 p-6 rounded-lg shadow-lg">

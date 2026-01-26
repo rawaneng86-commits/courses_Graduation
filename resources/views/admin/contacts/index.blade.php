@@ -28,6 +28,7 @@
                     <th class="px-6 py-3">WhatsApp</th>
                     <th class="px-6 py-3">Subject</th>
                     <th class="px-6 py-3">Message</th>
+                    <th class="px-6 py-3">Reply</th>
                     <th class="px-6 py-3">Actions</th>
                 </tr>
             </thead>
@@ -49,7 +50,19 @@
 </td>
                     <td class="px-6 py-4">{{ $contact->subject }}</td>
                     <td class="px-6 py-4">{{ Str::limit($contact->message, 50) }}</td>
-                    <td class="px-6 py-4 space-x-2">
+<td>
+    @if($contact->adminMessage)
+        <a href="{{ route('admin.messages.edit', $contact->adminMessage->id) }}" class="text-green-400 underline">Yes</a>
+    @else
+        <a href="{{ route('admin.messages.create', [
+            'user_id' => $contact->user_id, // صاحب الرسالة الفعلي
+            'contact_id' => $contact->id
+        ]) }}" class="text-red-400 underline">No</a>
+    @endif
+</td>
+
+
+                   <td class="px-6 py-4 space-x-2">
                         {{-- حذف --}}
                         <form action="{{ route('admin.contacts.destroy', $contact->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure?');">
                             @csrf
