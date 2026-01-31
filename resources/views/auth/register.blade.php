@@ -68,8 +68,8 @@
 
             </div>
             <form class="d-flex form-lg buttons" role="search">
-                <button class="btn btn-outline-success active"><a href="signUp.html">Sign Up</a></button>
-                <button class="btn btn-outline-success btn1" ><a href="login.html">Login</a></button>
+                <button class="btn btn-outline-success active"><a href="{{ route('register') }}">Sign Up</a></button>
+                <button class="btn btn-outline-success btn1" ><a href="{{ route('login') }}">Login</a></button>
             </form>
         </div>
         </nav>
